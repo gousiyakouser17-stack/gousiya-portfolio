@@ -1,58 +1,59 @@
-```javascript
-// MOBILE NAVIGATION MENU
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
 
-// Open and close menu
-menuToggle.addEventListener("click", function () {
+    if (!menuToggle || !navLinks) {
+        return;
+    }
 
-    navLinks.classList.toggle("active");
+    menuToggle.addEventListener("click", function () {
 
-    const isOpen = navLinks.classList.contains("active");
+        navLinks.classList.toggle("active");
 
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+        const isOpen = navLinks.classList.contains("active");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
 
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
-});
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
 
-// Close menu after clicking a navigation link
-const navItems = document.querySelectorAll(".nav-links a");
+    });
 
-navItems.forEach(function (link) {
+    const navItems = document.querySelectorAll(".nav-links a");
 
-    link.addEventListener("click", function () {
+    navItems.forEach(function (link) {
 
-        navLinks.classList.remove("active");
+        link.addEventListener("click", function () {
 
-        menuToggle.textContent = "☰";
+            navLinks.classList.remove("active");
 
-        menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
 
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+        });
+
+    });
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 768) {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.textContent = "☰";
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
 
     });
 
 });
-
-// Close menu when switching to desktop screen
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 768) {
-
-        navLinks.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-```
